@@ -39,18 +39,7 @@ INSTALLED_APPS = [
     "django.contrib.staticfiles",
     'books',
     'rest_framework',
-    'drf_spectacular',
-    'students'
 ]
-
-REST_FRAMEWORK = {
-    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
-}
-SPECTACULAR_SETTINGS = {
-    'TITLE': 'Library Management API',
-    'DESCRIPTION': 'API to manage books in a library',
-    'VERSION': '1.0.0',
-}
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
