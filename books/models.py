@@ -1,6 +1,5 @@
 from django.db import models
-
-# Create your models here.
+from students.models import Student
 
 
 class Book(models.Model):
@@ -15,5 +14,14 @@ class Book(models.Model):
 
     def __str__(self):
         return self.title
-    
 
+
+class Borrow(models.Model):
+    book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name='borrows')
+    student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name='borrows')
+    borrowed_on = models.DateField(auto_now_add=True)
+    due_date = models.DateField()
+    returned = models.BooleanField(default=False)
+
+    def __str__(self):
+        return f"{self.student.name} - {self.book.title}"
