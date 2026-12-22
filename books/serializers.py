@@ -58,7 +58,7 @@ class BorrowSerializer(serializers.ModelSerializer):
 
 
 class BorrowReturnSerializer(serializers.Serializer):
-
+    def is_valid(self):
     # CHECK
     def validate(self, attrs):
         if self.instance.returned:
