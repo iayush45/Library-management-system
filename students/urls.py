@@ -9,3 +9,4 @@ router.register('students', StudentViewSet)
 urlpatterns = [
     path('', include(router.urls)),
 ]
+

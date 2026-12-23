@@ -17,6 +17,7 @@ class Book(models.Model):
         return self.title
 
 
+
 class Borrow(models.Model):
     book = models.ForeignKey(Book, on_delete=models.CASCADE, related_name='borrows')
     student = models.ForeignKey(Student, on_delete=models.CASCADE, related_name='borrows')
@@ -26,3 +27,4 @@ class Borrow(models.Model):
 
     def __str__(self):
         return f"{self.student.name} - {self.book.title}"
+
