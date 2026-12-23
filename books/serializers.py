@@ -73,3 +73,4 @@ class BorrowReturnSerializer(serializers.Serializer):
             instance.book.available_copies += 1
             instance.book.save()
         return instance
+
