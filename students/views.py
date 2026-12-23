@@ -1,7 +1,6 @@
-
-
 # Create your views here.
 from rest_framework import viewsets, mixins
+
 from .models import Student
 from .serializers import StudentSerializer
 

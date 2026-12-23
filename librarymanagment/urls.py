@@ -2,8 +2,6 @@ from django.contrib import admin
 from django.urls import path, include
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
-import students
-
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('books.urls')),

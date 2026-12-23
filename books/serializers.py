@@ -1,8 +1,8 @@
 from django.db import transaction
-from rest_framework import serializers
-from .models import Book, Borrow
-
 from django.utils import timezone
+from rest_framework import serializers
+
+from .models import Book, Borrow
 
 
 class BookSerializer(serializers.ModelSerializer):
@@ -32,6 +32,7 @@ class BorrowSerializer(serializers.ModelSerializer):
         model = Borrow
         fields = ['id', 'book', 'book_title', 'student', 'student_name',
                   'borrowed_on', 'due_date', 'returned']
+
         read_only_fields = ['borrowed_on', 'returned']
 
     # CHECK: runs during is_valid()
@@ -39,8 +40,6 @@ class BorrowSerializer(serializers.ModelSerializer):
         if book.available_copies == 0:
             raise serializers.ValidationError("No copies available.")
         return book
-
-
 
     def validate_due_date(self, value):
         if value < timezone.now().date():
@@ -58,8 +57,7 @@ class BorrowSerializer(serializers.ModelSerializer):
 
 
 class BorrowReturnSerializer(serializers.Serializer):
-    def is_valid(self):
-    # CHECK
+
     def validate(self, attrs):
         if self.instance.returned:
             raise serializers.ValidationError("Already returned.")
@@ -73,4 +71,3 @@ class BorrowReturnSerializer(serializers.Serializer):
             instance.book.available_copies += 1
             instance.book.save()
         return instance
-
