@@ -38,7 +38,8 @@ INSTALLED_APPS = [
     'books',
     'rest_framework',
     'drf_spectacular',
-    'students'
+    'students',
+    'base'
 ]
 
 REST_FRAMEWORK = {

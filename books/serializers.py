@@ -2,11 +2,11 @@ from django.db import transaction
 from django.utils import timezone
 from rest_framework import serializers
 
-from base.serializer import BaseSerializer
+from base.serializer import BaseSerializer, BaseModelSerializer
 from .models import Book, Borrow
 
 
-class BookSerializer(BaseSerializer):
+class BookSerializer(BaseModelSerializer):
     class Meta:
         model = Book
         fields = [
@@ -25,7 +25,7 @@ class BookSerializer(BaseSerializer):
         return data
 
 
-class BorrowSerializer(BaseSerializer):
+class BorrowSerializer(BaseModelSerializer):
     book_title = serializers.CharField(source='book.title', read_only=True)
     student_name = serializers.CharField(source='student.name', read_only=True)
 

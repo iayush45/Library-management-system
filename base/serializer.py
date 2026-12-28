@@ -5,5 +5,5 @@ class BaseSerializer(serializers.Serializer):
     pass
 
 
-class GenericModelSerializer(serializers.ModelSerializer):
+class BaseModelSerializer(serializers.ModelSerializer):
     pass
