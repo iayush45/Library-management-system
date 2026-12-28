@@ -13,3 +13,4 @@ class StudentViewSet(mixins.CreateModelMixin,
                      viewsets.GenericViewSet):
     queryset = Student.objects.all()
     serializer_class = StudentSerializer
+

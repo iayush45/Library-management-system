@@ -1,5 +1,5 @@
 from rest_framework import viewsets
 
 
-class BaseVieWset(viewsets.ModelViewSet):
+class BaseViewSet(viewsets.GenericViewSet):
     pass
